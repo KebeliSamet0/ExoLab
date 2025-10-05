@@ -1,0 +1,388 @@
+/**
+ * Planet Visualization Styles
+ * Dinamik gezegen görselleri için stil tanımları
+ */
+
+/* Ana container */
+.habitability-container {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.habitability-container h3 {
+    color: #fff;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Gezegen canvas */
+.planet-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto;
+    min-height: 320px;
+}
+
+.planet-svg {
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+/* Skor özeti */
+.score-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 0;
+    gap: 15px;
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    position: relative;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+}
+
+.score-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.score-category {
+    font-size: 24px;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.score-description {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    max-width: 400px;
+    margin: 10px auto 0;
+}
+
+/* Kriter breakdown */
+.criteria-breakdown {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+}
+
+.criterion {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 15px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.criterion:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.criterion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.criterion-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.criterion-icon {
+    font-size: 20px;
+}
+
+.criterion-score {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4fc3f7;
+}
+
+.bar-container {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    transition: width 1s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.bar-value {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.criterion-detail {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #81d4fa;
+}
+
+.detail-ideal {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Kategori bazlı renkler */
+.bar[data-category="dead-rock"] {
+    background: linear-gradient(90deg, #757575 0%, #424242 100%);
+}
+
+.bar[data-category="frozen"] {
+    background: linear-gradient(90deg, #64b5f6 0%, #1976d2 100%);
+}
+
+.bar[data-category="dry"] {
+    background: linear-gradient(90deg, #ff8a65 0%, #d84315 100%);
+}
+
+.bar[data-category="marginal"] {
+    background: linear-gradient(90deg, #a1887f 0%, #6d4c41 100%);
+}
+
+.bar[data-category="potential"] {
+    background: linear-gradient(90deg, #4fc3f7 0%, #0288d1 100%);
+}
+
+.bar[data-category="earth-like"] {
+    background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .habitability-container {
+        padding: 20px;
+    }
+
+    .habitability-container h3 {
+        font-size: 22px;
+    }
+
+    .planet-canvas {
+        margin: 20px auto;
+    }
+
+    .planet-svg {
+        width: 280px;
+        height: 280px;
+    }
+
+    .score-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .score-value {
+        font-size: 40px;
+    }
+
+    .score-category {
+        font-size: 20px;
+    }
+
+    .criterion {
+        padding: 12px;
+    }
+
+    .criterion-label {
+        font-size: 14px;
+    }
+
+    .bar-container {
+        height: 25px;
+    }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.habitability-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.criterion {
+    animation: fadeIn 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.criterion:nth-child(1) { animation-delay: 0.1s; }
+.criterion:nth-child(2) { animation-delay: 0.2s; }
+.criterion:nth-child(3) { animation-delay: 0.3s; }
+.criterion:nth-child(4) { animation-delay: 0.4s; }
+.criterion:nth-child(5) { animation-delay: 0.5s; }
+.criterion:nth-child(6) { animation-delay: 0.6s; }
+.criterion:nth-child(7) { animation-delay: 0.7s; }
+
+/* Gezegen kategorileri için özel stiller */
+.planet-dead-rock {
+    filter: contrast(1.1) brightness(0.9);
+}
+
+.planet-frozen {
+    filter: brightness(1.1) saturate(1.2);
+}
+
+.planet-dry {
+    filter: contrast(1.2) saturate(1.3);
+}
+
+.planet-marginal {
+    filter: contrast(1.05) brightness(0.95);
+}
+
+.planet-potential {
+    filter: brightness(1.05) saturate(1.15);
+}
+
+.planet-earth {
+    filter: brightness(1.1) saturate(1.25) contrast(1.05);
+}
+
+/* Atmosfer animasyonu */
+.atmosphere {
+    animation: atmospherePulse 4s ease-in-out infinite;
+}
+
+@keyframes atmospherePulse {
+    0%, 100% {
+        stroke-opacity: 0.3;
+    }
+    50% {
+        stroke-opacity: 0.6;
+    }
+}
+
+/* Bulut animasyonları */
+.clouds-patchy,
+.clouds-dynamic,
+.clouds-full {
+    animation: driftClouds 80s linear infinite;
+}
+
+@keyframes driftClouds {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Şehir ışıkları animasyonu */
+.city-lights circle {
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.6;
+        filter: url(#glow) brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: url(#glow) brightness(1.5);
+    }
+}

@@ -1,0 +1,50 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv311/
+venv/
+ENV/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+*.tmp
+
+# Model / data artifacts (keep if versioned intentionally)
+*.pkl
+*.joblib
+*.sav
+*.h5
+
+# CSV samples (optional keep examples)
+# test_data.csv
+
+# Node/npm leftovers (if added later)
+node_modules/
+
+# Coverage / test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Local env vars
+.env
+.env.*

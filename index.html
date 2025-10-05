@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">ExoLab</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="stylesheet" href="./static/css/planet.css">
+</head>
+<body>
+    <!-- Galaktik Işık Işınları -->
+    <div class="light-beam"></div>
+    <div class="light-beam"></div>
+    <div class="light-beam"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>🌌 ExoLab</h1>
+                    <p>Yapay zeka ile yeni dünyaların kapılarını aralayın.</p>
+                </div>
+                <div class="language-switcher">
+                    <button class="lang-button active" data-lang="tr" title="Türkçe">
+                        🇹🇷 TR
+                    </button>
+                    <button class="lang-button" data-lang="en" title="English">
+                        🇬🇧 EN
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-button" data-page="home">
+                <span class="icon">🏠</span>
+                <span>Ana Sayfa</span>
+            </button>
+            <button class="nav-button" data-page="predict">
+                <span class="icon">🚀</span>
+                <span>Manuel Tahmin</span>
+            </button>
+            <button class="nav-button" data-page="single-line">
+                <span class="icon">⚡</span>
+                <span>Tek Satır Tahmin</span>
+            </button>
+            <button class="nav-button" data-page="csv-upload">
+                <span class="icon">📄</span>
+                <span>CSV Toplu Tahmin</span>
+            </button>
+            <button class="nav-button" data-page="education">
+                <span class="icon">📚</span>
+                <span>Parametreler</span>
+            </button>
+            <button class="nav-button" data-page="statistics">
+                <span class="icon">📊</span>
+                <span>Model İstatistikleri</span>
+            </button>
+        </nav>
+
+        <!-- Ana Sayfa Bölümü -->
+        <main id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">🌌 ExoLab | AI-Powered Exoplanet Discovery</div>
+                    <h2 class="hero-title">Güneş Sistemi Dışı Gezegenleri Keşfedin</h2>
+                    <p class="hero-description">
+                        XGBoost algoritması ile eğitilmiş yapay zeka modelimiz, yıldız sistemlerinden toplanan verileri analiz ederek 
+                        yeni exoplanet adaylarını yüksek doğrulukla tespit eder.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="hero-cta primary" data-page="predict">
+                            <span>🚀 Hemen Başla</span>
+                        </button>
+                        <button class="hero-cta secondary" data-page="education">
+                            <span>📚 Nasıl Çalışır?</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="planet-animation">
+                        <div class="planet"></div>
+                        <div class="orbit orbit-1"></div>
+                        <div class="orbit orbit-2"></div>
+                        <div class="orbit orbit-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="live-stats-section">
+                <h3 style="text-align:center; margin-bottom:20px; color:#8ab4f8;">📈 Canlı Model Metrikleri</h3>
+                <div class="stats-cards">
+                    <div class="stat-card-home">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="home-accuracy">—</div>
+                        <div class="stat-label">Model Doğruluğu</div>
+                    </div>
+                    <div class="stat-card-home">
+                        <div class="stat-icon">🔢</div>
+                        <div class="stat-value" id="home-features">—</div>
+                        <div class="stat-label">Özellik Sayısı</div>
+                    </div>
+                    <div class="stat-card-home">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value" id="home-speed">—</div>
+                        <div class="stat-label">Tahmin Hızı</div>
+                    </div>
+                    <div class="stat-card-home">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="home-status">—</div>
+                        <div class="stat-label">Sistem Durumu</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Start Cards -->
+            <div class="quick-start-section">
+                <h3 style="text-align:center; margin-bottom:25px; color:#4CAF50;">⚡ Hızlı Başlangıç</h3>
+                <div class="quick-start-grid">
+                    <div class="quick-card" data-page="predict">
+                        <div class="quick-icon">🚀</div>
+                        <h4>Manuel Tahmin</h4>
+                        <p>Her parametreyi tek tek girerek detaylı analiz yapın. İdeal: Tek gezegen için hassas sonuç.</p>
+                        <div class="quick-tags">
+                            <span class="tag">Detaylı</span>
+                            <span class="tag">Form Tabanlı</span>
+                        </div>
+                    </div>
+                    <div class="quick-card" data-page="single-line">
+                        <div class="quick-icon">⚡</div>
+                        <h4>Tek Satır Tahmin</h4>
+                        <p>Tüm parametreleri virgülle ayırarak hızlıca girin. İdeal: Hızlı test ve deneme.</p>
+                        <div class="quick-tags">
+                            <span class="tag">Hızlı</span>
+                            <span class="tag">Tek Giriş</span>
+                        </div>
+                    </div>
+                    <div class="quick-card" data-page="csv-upload">
+                        <div class="quick-icon">📄</div>
+                        <h4>CSV Toplu Tahmin</h4>
+                        <p>Yüzlerce gezegen adayını tek seferde analiz edin. İdeal: Büyük veri setleri.</p>
+                        <div class="quick-tags">
+                            <span class="tag">Toplu</span>
+                            <span class="tag">Ölçeklenebilir</span>
+                        </div>
+                    </div>
+                    <div class="quick-card" data-page="education">
+                        <div class="quick-icon">📚</div>
+                        <h4>Parametreleri Öğren</h4>
+                        <p>Model parametrelerinin bilimsel anlamlarını ve önemini keşfedin.</p>
+                        <div class="quick-tags">
+                            <span class="tag">Eğitici</span>
+                            <span class="tag">Referans</span>
+                        </div>
+                    </div>
+                    <div class="quick-card" data-page="statistics">
+                        <div class="quick-icon">📊</div>
+                        <h4>Model İstatistikleri</h4>
+                        <p>Algoritma detayları, özellik önemi ve kütüphane sürümlerini inceleyin.</p>
+                        <div class="quick-tags">
+                            <span class="tag">Teknik</span>
+                            <span class="tag">Derinlemesine</span>
+                        </div>
+                    </div>
+                    <div class="quick-card demo-card">
+                        <div class="quick-icon">🎮</div>
+                        <h4>Hızlı Demo</h4>
+                        <p>Örnek veri ile modeli anında test edin (tek tıkla tahmin).</p>
+                        <div class="quick-tags">
+                            <span class="tag">Demo</span>
+                            <span class="tag">Örnek</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Showcase -->
+            <div class="features-showcase">
+                <h3 style="text-align:center; margin-bottom:25px; color:#FFC107;">✨ Özellikler</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <h4>XGBoost Algoritması</h4>
+                        <p>En gelişmiş gradient boosting yöntemi ile %95+ doğruluk oranı.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚙️</div>
+                        <h4>Dinamik Eşikler</h4>
+                        <p>CSV tahminlerinde olasılık eşiklerini istediğiniz gibi ayarlayın.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <h4>Görselleştirme</h4>
+                        <p>Özellik önemi, sonuç dağılımı ve istatistikleri grafik ile görün.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Hızlı & Güvenilir</h4>
+                        <p>Milisaniyeler içinde tahmin, FastAPI backend ile yüksek performans.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Getting Started Guide -->
+            <div class="getting-started-guide">
+                <h3 style="text-align:center; margin-bottom:20px; color:#9C27B0;">🎯 Nasıl Başlarım?</h3>
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Tahmin Yöntemi Seçin</h4>
+                            <p>Manuel form, tek satır veya CSV yükleme arasından birini seçin.</p>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Verileri Girin</h4>
+                            <p>17 gezegen ve yıldız parametresini belirtilen formatta girin.</p>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Sonuçları Görün</h4>
+                            <p>Model tahmini, olasılık ve güven skoru anında hesaplanır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Manuel Tahmin Bölümü -->
+        <main id="page-predict" class="page-section">
+            <div class="section-header">
+                <h2>Manuel Tahmin</h2>
+                <p>Gezegen adayının verilerini girerek keşif durumunu tahmin edin.</p>
+            </div>
+
+            <form id="prediction-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pl_pnum">Gezegen Sayısı (Sistemde)</label>
+                        <input type="number" id="pl_pnum" name="pl_pnum" step="any" placeholder="Örn: 2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ra">Sağ Açıklık (RA)</label>
+                        <input type="number" id="ra" name="ra" step="any" placeholder="Örn: 285.67" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dec">Dik Açıklık (Dec)</label>
+                        <input type="number" id="dec" name="dec" step="any" placeholder="Örn: 38.78" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_pmra">Yıldız Öz Hareketi (RA)</label>
+                        <input type="number" id="st_pmra" name="st_pmra" step="any" placeholder="Örn: -3.45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_pmdec">Yıldız Öz Hareketi (Dec)</label>
+                        <input type="number" id="st_pmdec" name="st_pmdec" step="any" placeholder="Örn: 10.23" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_tranmid">Geçiş Ortası Zamanı</label>
+                        <input type="number" id="pl_tranmid" name="pl_tranmid" step="any" placeholder="Örn: 2458000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_orbper">Yörünge Periyodu (Gün)</label>
+                        <input type="number" id="pl_orbper" name="pl_orbper" step="any" placeholder="Örn: 3.52" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_trandurh">Geçiş Süresi (Saat)</label>
+                        <input type="number" id="pl_trandurh" name="pl_trandurh" step="any" placeholder="Örn: 2.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_trandep">Geçiş Derinliği (%)</label>
+                        <input type="number" id="pl_trandep" name="pl_trandep" step="any" placeholder="Örn: 0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_rade">Gezegen Yarıçapı (Dünya)</label>
+                        <input type="number" id="pl_rade" name="pl_rade" step="any" placeholder="Örn: 1.2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_insol">Gelen Güneş Işınımı</label>
+                        <input type="number" id="pl_insol" name="pl_insol" step="any" placeholder="Örn: 150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_eqt">Denge Sıcaklığı (K)</label>
+                        <input type="number" id="pl_eqt" name="pl_eqt" step="any" placeholder="Örn: 288" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_tmag">TESS Büyüklüğü</label>
+                        <input type="number" id="st_tmag" name="st_tmag" step="any" placeholder="Örn: 9.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_dist">Uzaklık (parsek)</label>
+                        <input type="number" id="st_dist" name="st_dist" step="any" placeholder="Örn: 100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_teff">Etkin Sıcaklık (K)</label>
+                        <input type="number" id="st_teff" name="st_teff" step="any" placeholder="Örn: 5778" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_logg">Yüzey Kütleçekimi (log g)</label>
+                        <input type="number" id="st_logg" name="st_logg" step="any" placeholder="Örn: 4.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_rad">Yıldız Yarıçapı (Güneş)</label>
+                        <input type="number" id="st_rad" name="st_rad" step="any" placeholder="Örn: 1.0" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button">🔮 Tahmin Et</button>
+            </form>
+            
+            <div id="result-container" class="result-container" style="display:none;">
+                <h3>Tahmin Sonucu</h3>
+                <p id="prediction-result"></p>
+                
+                <!-- Yaşanabilirlik Bölümü (sadece gezegen tahminlerinde görünür) -->
+                <div id="habitability-section" class="habitability-container" style="display:none;">
+                    <h3>🌍 Yaşanabilirlik Analizi</h3>
+                    
+                    <!-- Gezegen Görseli -->
+                    <div id="planet-visualization" class="planet-canvas"></div>
+                    
+                    <!-- Skor Özeti -->
+                    <div class="score-summary">
+                        <div class="score-circle">
+                            <span id="habitability-score-value" class="score-value">0</span>
+                            <span class="score-label">/ 100</span>
+                        </div>
+                        <p id="habitability-category" class="score-category">-</p>
+                        <p id="habitability-description" class="score-description">-</p>
+                    </div>
+                    
+                    <!-- Detaylı Breakdown -->
+                    <div id="criteria-breakdown" class="criteria-breakdown">
+                        <!-- JavaScript ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tek Satır Tahmin Bölümü -->
+        <main id="page-single-line" class="page-section">
+            <div class="section-header">
+                <h2>Tek Satır Tahmin</h2>
+                <p>Tüm parametreleri virgülle ayırarak tek satırda girin.</p>
+            </div>
+
+            <div class="content-box">
+                <h3>📋 Parametre Sırası:</h3>
+                <div class="parameter-order">
+                    <code>pl_pnum, ra, dec, st_pmra, st_pmdec, pl_tranmid, pl_orbper, pl_trandurh, pl_trandep, pl_rade, pl_insol, pl_eqt, st_tmag, st_dist, st_teff, st_logg, st_rad</code>
+                </div>
+                <p style="margin-top: 15px; color: #b0b0b0;">Toplam 17 parametre, virgülle ayrılmış olarak girilmelidir.</p>
+            </div>
+
+            <form id="single-line-form" class="single-line-form">
+                <div class="form-group">
+                    <label for="single-line-input">Parametreleri Girin (virgülle ayırarak):</label>
+                    <textarea id="single-line-input" name="single-line-input" rows="3" placeholder="Örnek: 2, 285.67, 38.78, -3.45, 10.23, 2458000, 3.52, 2.5, 0.5, 1.2, 150, 288, 9.5, 100, 5778, 4.5, 1.0" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">⚡ Hızlı Tahmin Et</button>
+            </form>
+            
+            <div id="single-line-result" class="result-container" style="display:none;">
+                <h3>Tahmin Sonucu</h3>
+                <p id="single-line-prediction"></p>
+                
+                <!-- Yaşanabilirlik Bölümü (sadece gezegen tahminlerinde görünür) -->
+                <div id="habitability-section-single" class="habitability-container" style="display:none;">
+                    <h3>🌍 Yaşanabilirlik Analizi</h3>
+                    
+                    <!-- Gezegen Görseli -->
+                    <div id="planet-visualization-single" class="planet-canvas"></div>
+                    
+                    <!-- Skor Özeti -->
+                    <div class="score-summary">
+                        <div class="score-circle">
+                            <span id="habitability-score-value-single" class="score-value">0</span>
+                            <span class="score-label">/ 100</span>
+                        </div>
+                        <p id="habitability-category-single" class="score-category">-</p>
+                        <p id="habitability-description-single" class="score-description">-</p>
+                    </div>
+                    
+                    <!-- Detaylı Breakdown -->
+                    <div id="criteria-breakdown-single" class="criteria-breakdown">
+                        <!-- JavaScript ile doldurulacak -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- CSV Toplu Tahmin Bölümü -->
+        <main id="page-csv-upload" class="page-section">
+            <div class="section-header">
+                <h2>CSV Toplu Tahmin</h2>
+                <p>Birden fazla gezegen adayı için CSV dosyası yükleyin.</p>
+            </div>
+
+            <div class="content-box">
+                <h3>📄 CSV Dosya Formatı:</h3>
+                <p>CSV dosyanızda şu sütunlar bulunmalıdır (başlık satırı olmalı):</p>
+                <div class="parameter-order">
+                    <code>pl_pnum,ra,dec,st_pmra,st_pmdec,pl_tranmid,pl_orbper,pl_trandurh,pl_trandep,pl_rade,pl_insol,pl_eqt,st_tmag,st_dist,st_teff,st_logg,st_rad</code>
+                </div>
+            </div>
+
+            <form id="csv-upload-form" class="csv-upload-form">
+                <div class="upload-area">
+                    <input type="file" id="csv-file-input" accept=".csv" required>
+                    <label for="csv-file-input" class="upload-label">
+                        <span class="icon">📁</span>
+                        <span>CSV Dosyası Seçin</span>
+                    </label>
+                    <p id="file-name" class="file-name"></p>
+                </div>
+                <button type="submit" class="submit-button">📊 Toplu Tahmin Yap</button>
+            </form>
+            <div id="csv-status" style="display:none; margin-top:15px; padding:12px; background:rgba(0,0,0,0.3); border:1px solid #444; border-radius:8px; font-size:14px; line-height:1.5;"></div>
+
+            <!-- Eşik Ayarlama ve Özet -->
+            <div id="csv-threshold-controls" style="display:none; margin-top:20px; padding:14px; background:rgba(255,255,255,0.04); border:1px solid #333; border-radius:10px;">
+                <h3 style="margin-top:0; font-size:16px;">🔧 Dinamik Eşikler</h3>
+                <div style="display:flex; gap:25px; flex-wrap:wrap; align-items:flex-end;">
+                    <div style="flex:1; min-width:160px;">
+                        <label style="display:block; font-size:12px; letter-spacing:0.5px; color:#bbb; margin-bottom:4px;">Orta Eşik (T1)</label>
+                        <input id="threshold-1" type="number" step="0.01" min="0" max="1" value="0.80" style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #444; background:#1e1e28; color:#fff;">
+                    </div>
+                    <div style="flex:1; min-width:160px;">
+                        <label style="display:block; font-size:12px; letter-spacing:0.5px; color:#bbb; margin-bottom:4px;">Yüksek Eşik (T2)</label>
+                        <input id="threshold-2" type="number" step="0.01" min="0" max="1" value="0.90" style="width:100%; padding:8px 10px; border-radius:6px; border:1px solid #444; background:#1e1e28; color:#fff;">
+                    </div>
+                    <div style="flex:2; min-width:220px;">
+                        <label style="display:block; font-size:12px; letter-spacing:0.5px; color:#bbb; margin-bottom:4px;">Eşik Açıklaması</label>
+                        <div style="font-size:12px; line-height:1.4; color:#aaa;">
+                            <span style="display:block;">Prob ≥ T2 → <strong id="csv-threshold-high-text" style="color:#4CAF50;">Yüksek Olasılık</strong></span>
+                            <span style="display:block;">T1 ≤ Prob &lt; T2 → <strong id="csv-threshold-medium-text" style="color:#FFC107;">Orta Olasılık</strong></span>
+                            <span style="display:block;">Prob &lt; T1 → <strong id="csv-threshold-low-text" style="color:#f44336;">Düşük Olasılık</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <p id="threshold-warning" style="display:none; margin-top:10px; color:#f44336; font-size:12px;">⚠️ Yüksek eşik (T2) T1'den büyük olmalı.</p>
+                <div id="csv-summary" style="margin-top:15px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
+            </div>
+            
+            <div id="csv-results" class="csv-results" style="display:none;">
+                <h3>Tahmin Sonuçları</h3>
+                <div id="csv-results-table"></div>
+            </div>
+        </main>
+
+        <!-- Verileri Öğren Bölümü -->
+        <main id="page-education" class="page-section">
+            <div class="section-header">
+                <h2>Verileri Öğren</h2>
+                <p>Modelin kullandığı parametreleri ve anlamlarını dinamik olarak görüntüleyin.</p>
+            </div>
+            <div class="content-box">
+                <h3>Model Parametreleri</h3>
+                <div id="dynamic-parameter-list" class="parameter-list" data-loading="true" style="min-height:80px;">
+                    <p style="color:#888;">Parametreler yükleniyor...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Model İstatistikleri Bölümü -->
+        <main id="page-statistics" class="page-section">
+            <div class="section-header">
+                <h2>📊 Model İstatistikleri</h2>
+                <p>Makine öğrenimi modelinin detaylı bilgileri, performans metrikleri ve görselleştirmeler.</p>
+            </div>
+
+            <div id="model-dynamic-stats" class="dynamic-stats-wrapper">
+                <!-- Model Özet Kartı -->
+                <div class="content-box" id="model-summary-hero" style="margin-bottom:25px; background:linear-gradient(135deg, #1e2a3a 0%, #2d1e3a 100%); border:1px solid #3d4a5a;">
+                    <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+                        <div style="flex:1; min-width:200px;">
+                            <h3 style="margin:0 0 8px 0; font-size:24px; color:#8ab4f8;">🤖 Model Genel Bakış</h3>
+                            <div id="model-type-display" style="font-size:16px; color:#ddd; margin-bottom:12px;">Yükleniyor...</div>
+                            <div id="model-created-display" style="font-size:13px; color:#999;">Model oluşturulma tarihi yükleniyor...</div>
+                        </div>
+                        <div id="model-health-badge" style="padding:15px 20px; background:rgba(76,175,80,0.15); border:2px solid #4CAF50; border-radius:12px; text-align:center;">
+                            <div style="font-size:12px; color:#4CAF50; letter-spacing:1px; font-weight:600;">DURUM</div>
+                            <div style="font-size:18px; color:#4CAF50; font-weight:700; margin-top:4px;">✓ HAZIR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Çekirdek Metrikler -->
+                <div class="content-box" id="model-core-info" style="margin-bottom:25px;">
+                    <h3>🎯 Çekirdek Bilgiler</h3>
+                    <div id="model-basic-grid" style="display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:15px;"></div>
+                </div>
+
+                <!-- Özellik Önemi - Geliştirilmiş -->
+                <div class="content-box" id="model-feature-importance" style="margin-bottom:25px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h3 style="margin:0;">🎯 Özellik Önem Sıralaması</h3>
+                            <p style="margin:5px 0 0 0; color:#aab; font-size:13px;">Model tahminlerinde en etkili parametreler</p>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button id="importance-sort-desc" class="mini-button active" data-sort="desc">⬇ Yüksek → Düşük</button>
+                            <button id="importance-sort-asc" class="mini-button" data-sort="asc">⬆ Düşük → Yüksek</button>
+                            <button id="importance-sort-alpha" class="mini-button" data-sort="alpha">🔤 A-Z</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <input type="text" id="feature-search" placeholder="🔍 Özellik ara..." style="width:100%; max-width:350px; padding:8px 12px; border-radius:8px; border:1px solid #444; background:#1e1e28; color:#fff; font-size:14px;">
+                    </div>
+                    <div id="feature-importance-bars" class="feature-importance"></div>
+                    <div id="feature-stats-summary" style="margin-top:15px; padding:12px; background:rgba(0,0,0,0.2); border-radius:8px; display:none;">
+                        <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:space-around; font-size:13px;">
+                            <div><span style="color:#8ab4f8;">Toplam Özellik:</span> <strong id="total-features">—</strong></div>
+                            <div><span style="color:#8ab4f8;">Ortalama Önem:</span> <strong id="avg-importance">—</strong></div>
+                            <div><span style="color:#8ab4f8;">Top 3 Katkı:</span> <strong id="top3-contribution">—</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Algoritma Açıklaması -->
+                <div class="content-box" id="model-algorithm-info" style="margin-bottom:25px;">
+                    <h3>🧠 Algoritma: XGBoost (Extreme Gradient Boosting)</h3>
+                    <p style="line-height:1.7; color:#ccc; margin-top:12px;">
+                        XGBoost, birçok zayıf karar ağacını birleştirerek güçlü bir tahmin modeli oluşturan <strong>gradient boosting</strong> algoritmasıdır. 
+                        Yüksek doğruluk, hız ve overfitting koruması sağlar.
+                    </p>
+                    <div class="info-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin-top:15px;">
+                        <div class="info-item" style="background:rgba(139,180,248,0.08); padding:15px; border:1px solid rgba(139,180,248,0.2); border-radius:10px;">
+                            <h4 style="margin:0 0 6px 0; color:#8ab4f8;">⚡ Paralel İşleme</h4>
+                            <p style="margin:0; font-size:13px; color:#ccc;">Çoklu CPU desteği ile hızlı eğitim</p>
+                        </div>
+                        <div class="info-item" style="background:rgba(76,175,80,0.08); padding:15px; border:1px solid rgba(76,175,80,0.2); border-radius:10px;">
+                            <h4 style="margin:0 0 6px 0; color:#4CAF50;">🎯 Yüksek Doğruluk</h4>
+                            <p style="margin:0; font-size:13px; color:#ccc;">Ensemble yöntemi ile güçlü tahmin</p>
+                        </div>
+                        <div class="info-item" style="background:rgba(255,193,7,0.08); padding:15px; border:1px solid rgba(255,193,7,0.2); border-radius:10px;">
+                            <h4 style="margin:0 0 6px 0; color:#FFC107;">🛡️ Regularizasyon</h4>
+                            <p style="margin:0; font-size:13px; color:#ccc;">L1/L2 regularizasyon ile aşırı öğrenme önlenir</p>
+                        </div>
+                        <div class="info-item" style="background:rgba(156,39,176,0.08); padding:15px; border:1px solid rgba(156,39,176,0.2); border-radius:10px;">
+                            <h4 style="margin:0 0 6px 0; color:#9C27B0;">📊 Eksik Veri Desteği</h4>
+                            <p style="margin:0; font-size:13px; color:#ccc;">NaN değerleri otomatik işler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kütüphane Sürümleri -->
+                <div class="content-box" id="model-library-versions" style="margin-bottom:25px;">
+                    <h3>🧪 Teknoloji Yığını</h3>
+                    <p style="margin:8px 0 15px 0; color:#aab; font-size:13px;">Model eğitiminde kullanılan kütüphane sürümleri</p>
+                    <div id="library-version-grid" style="display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
+                </div>
+
+                <!-- Sınıf Bilgileri -->
+                <div class="content-box" id="model-class-info">
+                    <h3>🏷️ Tahmin Sınıfları</h3>
+                    <div id="class-labels-display" style="margin-top:15px; display:flex; gap:15px; flex-wrap:wrap;"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 ExoLab</p>
+        </footer>
+    </div>
+    <script src="./static/js/i18n.js"></script>
+    <script src="./static/js/planet-visualizer.js"></script>
+    <script src="./static/js/app.js"></script>
+</body>
+</html>

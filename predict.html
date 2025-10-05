@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahmin Yap - Exoplanet Projesi</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="stylesheet" href="./static/css/form.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Manuel Tahmin</h1>
+            <p>Gezegen adayının verilerini girerek keşif durumunu tahmin edin.</p>
+        </header>
+
+        <nav class="page-nav">
+            <a href="index.html" class="nav-button-small">Ana Menüye Dön</a>
+        </nav>
+
+        <main>
+            <form id="prediction-form" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pl_pnum">Gezegen Sayısı (Sistemde)</label>
+                        <input type="number" id="pl_pnum" name="pl_pnum" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ra">Sağ Açıklık (RA)</label>
+                        <input type="number" id="ra" name="ra" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dec">Dik Açıklık (Dec)</label>
+                        <input type="number" id="dec" name="dec" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_pmra">Yıldız Öz Hareketi (RA)</label>
+                        <input type="number" id="st_pmra" name="st_pmra" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_pmdec">Yıldız Öz Hareketi (Dec)</label>
+                        <input type="number" id="st_pmdec" name="st_pmdec" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_tranmid">Geçiş Ortası Zamanı</label>
+                        <input type="number" id="pl_tranmid" name="pl_tranmid" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_orbper">Yörünge Periyodu</label>
+                        <input type="number" id="pl_orbper" name="pl_orbper" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_trandurh">Geçiş Süresi (Saat)</label>
+                        <input type="number" id="pl_trandurh" name="pl_trandurh" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_trandep">Geçiş Derinliği</label>
+                        <input type="number" id="pl_trandep" name="pl_trandep" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_rade">Gezegen Yarıçapı (Dünya)</label>
+                        <input type="number" id="pl_rade" name="pl_rade" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_insol">Gelen Güneş Işınımı</label>
+                        <input type="number" id="pl_insol" name="pl_insol" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pl_eqt">Denge Sıcaklığı (K)</label>
+                        <input type="number" id="pl_eqt" name="pl_eqt" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_tmag">TESS Büyüklüğü</label>
+                        <input type="number" id="st_tmag" name="st_tmag" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_dist">Uzaklık (parsek)</label>
+                        <input type="number" id="st_dist" name="st_dist" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_teff">Etkin Sıcaklık (K)</label>
+                        <input type="number" id="st_teff" name="st_teff" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_logg">Yüzey Kütleçekimi (log g)</label>
+                        <input type="number" id="st_logg" name="st_logg" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_rad">Yıldız Yarıçapı (Güneş)</label>
+                        <input type="number" id="st_rad" name="st_rad" step="any" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button">Tahmin Et</button>
+            </form>
+            
+            <div id="result-container" class="result-container" style="display:none;">
+                <h2>Tahmin Sonucu</h2>
+                <p id="prediction-result"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 - Bir Yapay Zeka Projesi</p>
+        </footer>
+    </div>
+    <script src="./static/js/app.js"></script>
+</body>
+</html>
